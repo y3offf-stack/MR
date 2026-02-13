@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة حب</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .heart {
+            font-size: 80px;
+            animation: heartbeat 1.5s infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+        }
+
+        .message {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 15px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-in;
+            max-width: 90%;
+        }
+
+        .message h2 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .message p {
+            font-size: 18px;
+            line-height: 1.8;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .counter-section {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .counter-label {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .counter {
+            font-size: 48px;
+            font-weight: bold;
+            color: #ffeb3b;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+            direction: ltr;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .special-message {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #ffeb3b;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.5s ease;
+        }
+
+        .special-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            animation: sparkleFloat 3s infinite;
+        }
+
+        @keyframes sparkleFloat {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .gifts-section {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .gift-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .gift-box:hover {
+            transform: translateY(-10px) scale(1.05);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .gift-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .gift-label {
+            font-size: 18px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 90%;
+            max-height: 80%;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 30px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-text {
+            font-size: 20px;
+            line-height: 2;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .gift-image {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            object-fit: contain;
+        }
+
+        .music-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 9999;
+            animation: pulse 2s infinite;
+        }
+
+        .music-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .music-button:active {
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 480px) {
+            .message h2 { font-size: 20px; }
+            .message p { font-size: 16px; }
+            .counter { font-size: 36px; }
+            .counter-label { font-size: 18px; }
+            .footer { font-size: 14px; }
+            .gift-icon { font-size: 45px; }
+            .gift-label { font-size: 16px; }
+            .modal-content { padding: 25px; }
+            .modal-title { font-size: 22px; }
+            .modal-text { font-size: 16px; }
+            .gift-image { max-height: 200px; }
+            .music-button {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heart">❤️</div>
+
+        <div class="message">
+            <h2>💕 أنتِ الأجمل 💕</h2>
+            <p>أنتِ أجمل ما في حياتي، نور عيني وسعادة قلبي</p>
+        </div>
+
+        <div class="message">
+            <h2>🌹 جمالك لا يوصف 🌹</h2>
+            <p>جمالك يفوق جمال القمر، وابتسامتك تضيء أيامي</p>
+        </div>
+
+        <div class="message">
+            <h2>✨ بستي الغالية ✨</h2>
+            <p>كل لحظة معك هي هدية من السماء، أنتِ كل شيء بالنسبة لي</p>
+        </div>
+
+        <div class="message">
+            <h2>💖 عمري وحياتي 💖</h2>
+            <p>أنتِ الحلم الذي تحقق، والأمل الذي يملأ قلبي</p>
+        </div>
+    </div>
+
+    <div class="counter-section">
+        <div class="counter-label">أحبك بهذا العدد:</div>
+        <div class="counter" id="loveCounter">1</div>
+        <div class="special-message" id="specialMessage">
+            طفشتي؟ صدقيني ماراح يوقف<br>
+            مثل حبي لك ماينتهي ولا ينحصر يامياو 💕
+        </div>
+    </div>
+
+    <script>
+        // عداد الحب اللا نهائي
+        let count = 1;
+        let messageShown = false;
+
+        function updateCounter() {
+            count++;
+            const counterElement = document.getElementById('loveCounter');
+            if (counterElement) {
+                counterElement.innerText = count.toLocaleString();
+            }
+
+            // عرض الرسالة عند الوصول لـ 1000
+            if (count === 1000 && !messageShown) {
+                messageShown = true;
+                const messageElement = document.getElementById('specialMessage');
+                if (messageElement) {
+                    messageElement.classList.add('show');
+                }
+            }
+        }
+
+        // يزيد العداد كل 100 ميلي ثانية (سريع جداً)
+        setInterval(updateCounter, 100);
+
+        // إضافة تأثيرات القلوب المتطايرة
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.textContent = ['❤️', '💕', '💖', '💗', '💘'][Math.floor(Math.random() * 5)];
+            sparkle.style.left = Math.random() * window.innerWidth + 'px';
+            sparkle.style.top = window.innerHeight + 'px';
+            sparkle.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => sparkle.remove(), 3000);
+        }
+
+        setInterval(createSparkle, 500);
+    </script>
+
+    <div class="gifts-section">
+        <div class="gift-box" onclick="openGift(1)">
+            <div class="gift-icon">🎁</div>
+            <div class="gift-label">هدية 1</div>
+        </div>
+        <div class="gift-box" onclick="openGift(2)">
+            <div class="gift-icon">🎁</div>
+            <div class="gift-label">هدية 2</div>
+        </div>
+        <div class="gift-box" onclick="openGift(3)">
+            <div class="gift-icon">🎁</div>
+            <div class="gift-label">هدية 3</div>
+        </div>
+    </div>
+
+    <div id="modal1" class="modal" onclick="closeModal(1)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="close-btn" onclick="closeModal(1)">×</div>
+            <div class="modal-title">💝 قصيدة 💝</div>
+            <div class="modal-text">
+                وبأي حرف قد اصوغ جمالك<br>
+                وبأي شعر أحتوي عيناك<br><br>
+
+                ذهب الجمال بكل دار يبحثو<br>
+                حتى اتاك مقبلا يمناك<br><br>
+
+                لا والذي وضع العيون بحجرها<br>
+                ما سرت العينان قبل رؤاك
+            </div>
+        </div>
+    </div>
+
+    <div id="modal2" class="modal" onclick="closeModal(2)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="close-btn" onclick="closeModal(2)">×</div>
+            <div class="modal-title"> رسالة من قلب 💌 </div>
+            <div class="modal-text">
+               
+                بستي الجميلة …
+
+اخترت هديتك الثانيه انها تكون تعبير عشوائي طالع من كل اعماقي ، تاكدي ياعيوني ان كل يوم يجمعنا هو بالنسبة لي يوم حب ، عيونك لحالها وحلاوة نظراتك تخليني كاني اول مره اغرم بشخص وارجع اعيش الكثير من 14 فبراير بلحظه وحده !
+
+احب اسلوبك وشخصيتك وانوثتك وجمالك ، حرفياً مافيه شي بالدنيا بيخليني اقدر اعبر لك عن ضخامة  الشعور اللي اشعره تجاهك
+
+احبك 🫶🏻
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal للهدية الثالثة -->
+    <div id="modal3" class="modal" onclick="closeModal(3)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="close-btn" onclick="closeModal(3)">×</div>
+            <div class="modal-title">✨ هدية خاصة ✨</div>
+            <div class="modal-text">
+                <img src="noongiftcard.png" alt="Noon Gift Card" class="gift-image">
+                <br>
+                <strong>الكود:</strong> E429E9A27EA24248<br>
+                <strong>الرمز:</strong> 1740<br><br>
+
+                <strong>الخطوات:</strong><br><br>
+
+                ١/ ادخلي على تطبيق نون<br><br>
+
+                ٢/ ادخلي على الحساب او علامة الشخص<br><br>
+
+                ٣/ ادخلي على رصيد نون<br><br>
+
+                ٤/ حطي اضف رصيد او استبدل بطاقات الهدايا السودا<br><br>
+
+                ٥/ حطي اول وحدة بطاقات الهدايا والقسائم<br><br>
+
+                ٦/ اكتبي الكود والرمز ومبروك 🎉
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        تم التطوير بواسطة حبيبك مازن ❤️
+    </div>
+
+    <!-- زر الموسيقى -->
+    <button class="music-button" id="musicButton" onclick="toggleMusic()">
+        ▶️
+    </button>
+    <audio id="backgroundMusic" loop>
+        <source src="Soundtrack.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function openGift(giftNumber) {
+            document.getElementById('modal' + giftNumber).classList.add('active');
+        }
+
+        function closeModal(giftNumber) {
+            document.getElementById('modal' + giftNumber).classList.remove('active');
+        }
+
+        // إغلاق النافذة عند الضغط على مفتاح Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            }
+        });
+
+        // التحكم بالموسيقى
+        let isPlaying = false;
+        const music = document.getElementById('backgroundMusic');
+        const musicButton = document.getElementById('musicButton');
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicButton.textContent = '▶️';
+                isPlaying = false;
+            } else {
+                music.play();
+                musicButton.textContent = '⏸️';
+                isPlaying = true;
+            }
+        }
+    </script>
+</body>
+</html>
